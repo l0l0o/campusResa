@@ -20,6 +20,32 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Drizzle
+
+Configure `DATABASE_URL` in `.env` to point to your PostgreSQL database. To use the local database from `docker-compose.yml`, start it and set the connection string as shown:
+
+```bash
+docker compose up -d db
+```
+
+```env
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres
+```
+
+After changing the schema in `app/db/schema.ts`, generate a migration and apply it:
+
+```bash
+npm run db:generate
+npm run db:migrate
+```
+
+Other useful commands:
+
+```bash
+npm run db:push    # Apply the schema directly, without generating a migration
+npm run db:studio  # Open Drizzle Studio
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
